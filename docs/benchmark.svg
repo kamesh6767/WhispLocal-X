@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="880" height="270" rx="10" fill="#0d1117"/>
+  <text x="40" y="40" fill="#e6edf3" font-size="16" font-weight="600">Time to transcribe a 20.43-second dictation (base, beam size 2)</text>
+  <text x="40" y="62" fill="#8b949e" font-size="12.5">Measured on NVIDIA RTX 4060 Laptop GPU vs AMD Ryzen 7 7435HS (8 physical cores). Lower is better.</text>
+
+  <g font-size="13">
+    <text x="150" y="112" fill="#7ee787" text-anchor="end">CUDA float16</text>
+    <rect x="166" y="96" width="90" height="24" rx="4" fill="#2ea043"/>
+    <text x="268" y="113" fill="#7ee787">0.278 s&#160;&#160;(73.5&#215; real time)</text>
+
+    <text x="150" y="162" fill="#e6edf3" text-anchor="end">CUDA int8_float16</text>
+    <rect x="166" y="146" width="138" height="24" rx="4" fill="#388bfd"/>
+    <text x="316" y="163" fill="#e6edf3">0.427 s&#160;&#160;(47.8&#215; real time)</text>
+
+    <text x="150" y="212" fill="#8b949e" text-anchor="end">CPU int8 (fallback)</text>
+    <rect x="166" y="196" width="525" height="24" rx="4" fill="#6e7681"/>
+    <text x="703" y="213" fill="#e6edf3">1.622 s&#160;&#160;(12.6&#215; real time)</text>
+  </g>
+
+  <text x="40" y="250" fill="#8b949e" font-size="12">GPU CUDA FP16 transcribes 5.8x faster on long clips and up to 17.8x faster on short commands than CPU INT8.</text>
+</svg>
