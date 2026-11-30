@@ -33,7 +33,7 @@
 | `pystray` / `Pillow` | 0.19.5 / 12.3.0 | Tray UI | Installed |
 | `websockets` | 17.4 | Local browser bridge (`127.0.0.1:48918`) | Installed |
 | `comtypes` | 1.5.0 | Win32 UI Automation | Installed |
-| `pytest` / `ruff` | Not in `venv` (`pytest 9.1.1` in `D:\ANACONDA`) | Dev/test tools | Install / align dev env carefully |
+| `pytest` / `ruff` | Dev tooling (`requirements-dev.txt`) | Dev/test tools | Install via `pip install -r requirements-dev.txt` |
 
 ---
 
@@ -48,7 +48,7 @@
    - Calling `model.transcribe(...)` immediately raises:
      `RuntimeError: Library cublas64_12.dll is not found or cannot be loaded`.
 4. **Verification With cuBLAS 12 DLLs:**
-   - Ollama's installation (`C:\Users\notso\AppData\Local\Programs\Ollama\lib\ollama\cuda_v12\`) contains `cublas64_12.dll`, `cublasLt64_12.dll`, and `cudart64_12.dll`.
+   - Ollama's installation (`%LOCALAPPDATA%\Programs\Ollama\lib\ollama\cuda_v12\`) contains `cublas64_12.dll`, `cublasLt64_12.dll`, and `cudart64_12.dll`.
    - When `cublasLt64_12.dll` and `cublas64_12.dll` are added to `PATH` and loaded prior to inference, CTranslate2 4.9.1 (`ctranslate2.dll` + bundled `cudnn64_9.dll`) **successfully executes real CUDA `float16`, `int8_float16`, and `int8` transcriptions** (including with `vad_filter=True`).
    - **Important:** `os.add_dll_directory()` alone was insufficient for CTranslate2's dynamic load of `cublas64_12.dll`; updating `PATH` and/or preloading via `ctypes.WinDLL` (plus installing `nvidia-cublas-cu12` in `venv` or discovering valid CUDA 12 runtime directories) is required, AND the runtime engine must perform a real tiny encode/smoke verification rather than trusting `get_cuda_device_count() > 0` alone.
 
@@ -77,7 +77,7 @@ Observed `sounddevice` input devices across HostAPIs:
 
 ## 5. Local LLM & VRAM Resource Budget
 
-- **Ollama Installed:** `C:\Users\notso\AppData\Local\Programs\Ollama\ollama.exe`
+- **Ollama Installed:** `%LOCALAPPDATA%\Programs\Ollama\ollama.exe`
 - **Local Model Present:** `qwen3.5:4b` (3.3 GB on disk)
 - **Cached Whisper Model:** `Systran/faster-whisper-base` (`%USERPROFILE%\.cache\huggingface\hub\models--Systran--faster-whisper-base`)
 - **VRAM Budget (~6.5 GiB free on RTX 4060 8 GiB):**

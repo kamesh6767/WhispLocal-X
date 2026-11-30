@@ -16,14 +16,15 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "whisp"))
 
+import audio as audio_mod  # noqa: E402
+import configcheck  # noqa: E402
+import vad  # noqa: E402
+
 _HAVE_FASTER_WHISPER = importlib.util.find_spec("faster_whisper") is not None
 _STUBS = {name: mock.MagicMock() for name in (
     "keyboard", "pyperclip", "pystray", "PIL", "PIL.Image", "PIL.ImageDraw",
     "sounddevice", "websockets",
 )}
-import audio as audio_mod  # noqa: E402
-import configcheck  # noqa: E402
-import vad  # noqa: E402
 with mock.patch.dict(sys.modules, _STUBS):
     import app as app_mod  # noqa: E402
 
@@ -133,8 +134,18 @@ class AudioPipelineTests(unittest.TestCase):
 
     def test_recorder_switch_device_idle_vs_active(self):
         devices = [
-            {"name": "Built-in Mic", "max_input_channels": 2, "hostapi": 0, "default_samplerate": 48000.0},
-            {"name": "USB Headset Mic", "max_input_channels": 1, "hostapi": 0, "default_samplerate": 16000.0},
+            {
+                "name": "Built-in Mic",
+                "max_input_channels": 2,
+                "hostapi": 0,
+                "default_samplerate": 48000.0,
+            },
+            {
+                "name": "USB Headset Mic",
+                "max_input_channels": 1,
+                "hostapi": 0,
+                "default_samplerate": 16000.0,
+            },
         ]
         hostapis = [{"name": "Windows WASAPI"}]
         with mock.patch.object(audio_mod.sd, "query_devices", return_value=devices), \

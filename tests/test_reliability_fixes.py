@@ -12,6 +12,7 @@ Covers:
 - COM pointer Release() in volume.py and timer cancellation in take limits
 - Atomic history trimming, reload_config transcriber rebuild, and clean quit()
 """
+import importlib.util
 import os
 import queue
 import sys
@@ -24,21 +25,24 @@ from unittest import mock
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))), "whisp"))
 
-import chords
-import cleanup
-import commands
-import editing
-import history
-import inject
-import recovery
-import styles
-import volume
+import chords  # noqa: E402
+import cleanup  # noqa: E402
+import commands  # noqa: E402
+import editing  # noqa: E402
+import history  # noqa: E402
+import recovery  # noqa: E402
+import styles  # noqa: E402
+import volume  # noqa: E402
 
 try:
-    import numpy as np
-    HAVE_NUMPY = True
+    import inject  # noqa: E402
 except ImportError:
-    HAVE_NUMPY = False
+    with mock.patch.dict(
+        sys.modules, {"keyboard": mock.MagicMock(), "pyperclip": mock.MagicMock()}
+    ):
+        import inject  # noqa: E402
+
+HAVE_NUMPY = importlib.util.find_spec("numpy") is not None
 
 if HAVE_NUMPY:
     _STUBS = {name: mock.MagicMock() for name in (
@@ -283,7 +287,9 @@ class AppReliabilityTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             a = _make_app(d)
             ctx = appcontext.Context("notepad.exe", "Doc", "Notepad", hwnd=10, secure=False)
-            secure_cur = appcontext.Context("chrome.exe", "Login", "Chrome_WidgetWin_1", hwnd=20, secure=True)
+            secure_cur = appcontext.Context(
+                "chrome.exe", "Login", "Chrome_WidgetWin_1", hwnd=20, secure=True
+            )
             clip = mock.MagicMock()
             with mock.patch.object(app_mod.appcontext, "capture", return_value=secure_cur), \
                     mock.patch.object(app_mod, "insert") as ins, \

@@ -36,7 +36,7 @@ import snippets
 import styles
 import vad
 from adaptive import Adaptive
-from audio import SILENCE_RMS, Recorder, ac_rms, rms, scan_mics
+from audio import Recorder, scan_mics
 from bridge import Bridge, PageProxy
 from cleanup import clean
 from commands import CommandEngine, heard_part, parse, speak

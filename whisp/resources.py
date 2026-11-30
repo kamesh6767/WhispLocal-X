@@ -9,14 +9,14 @@ Enforces three core guarantees for 8 GB VRAM / 16 GB RAM laptops:
 """
 from __future__ import annotations
 
-from contextlib import contextmanager
 import ctypes
-from ctypes import wintypes
 import gc
 import sys
 import threading
 import time
 import weakref
+from contextlib import contextmanager
+from ctypes import wintypes
 
 import hardware
 from logsetup import get_logger

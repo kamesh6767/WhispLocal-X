@@ -13,7 +13,6 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "whisp"))
 
 import configcheck  # noqa: E402
-import editing  # noqa: E402
 import hardware  # noqa: E402
 import locallm  # noqa: E402
 import resources  # noqa: E402
@@ -133,9 +132,17 @@ class OllamaMockedIntegrationTests(unittest.TestCase):
         modes = [
             ("grammar", "i has two bug in app.py", None),
             ("rewrite", "we should probably maybe do this soon", "make it direct"),
-            ("summarize", "Long paragraph explaining architecture, audio capture, VAD, CUDA, and testing.", None),
+            (
+                "summarize",
+                "Long paragraph explaining architecture, audio capture, VAD, CUDA, and testing.",
+                None,
+            ),
             ("professional", "hey can u send the doc asap", None),
-            ("technical", "the function takes a numpy array at 16k and outputs text and lang probability", None),
+            (
+                "technical",
+                "the function takes a numpy array at 16k and outputs text and lang probability",
+                None,
+            ),
             ("code", "def calc sum a b return a plus b", None),
         ]
         with mock.patch("urllib.request.urlopen", side_effect=fake_open):
@@ -155,7 +162,8 @@ class OllamaMockedIntegrationTests(unittest.TestCase):
             posted.append(payload)
             return {}
 
-        with mock.patch.object(hardware, "get_gpu_info", return_value=(True, "RTX 4060", 8188, 7600, 588, "596", "8.9")), \
+        gpu_prof = (True, "RTX 4060", 8188, 7600, 588, "596", "8.9")
+        with mock.patch.object(hardware, "get_gpu_info", return_value=gpu_prof), \
              mock.patch.object(hardware, "get_system_memory", return_value=(16192, 6000)), \
              mock.patch.object(llm, "_ollama_post", side_effect=fake_post):
             with rm.speech_turn(need_vram_mb=700):
@@ -176,14 +184,32 @@ class LiveOllamaTests(unittest.TestCase):
         try:
             outputs = {
                 "grammar": llm.transform("grammar", "she go to office yesterday and check app.py"),
-                "rewrite": llm.transform("rewrite", "make this crisp and clear please", instruction="make it concise"),
-                "summarize": llm.transform("summarize", "WhispLocal X runs on CUDA FP16 with Silero VAD, preserves files on localhost, and schedules speech before LLM."),
-                "professional": llm.transform("professional", "hey sorry gonna be 10 min late for the sync"),
-                "technical": llm.transform("technical", "the audio thread pushes 16khz mono pcm frames into a ring buffer before silero vad trims silence"),
-                "code": llm.transform("code", "def snake_case add_numbers a b colon return a plus b"),
+                "rewrite": llm.transform(
+                    "rewrite", "make this crisp and clear please", instruction="make it concise"
+                ),
+                "summarize": llm.transform(
+                    "summarize",
+                    "WhispLocal X runs on CUDA FP16 with Silero VAD, preserves files on "
+                    "localhost, and schedules speech before LLM.",
+                ),
+                "professional": llm.transform(
+                    "professional", "hey sorry gonna be 10 min late for the sync"
+                ),
+                "technical": llm.transform(
+                    "technical",
+                    "the audio thread pushes 16khz mono pcm frames into a ring buffer "
+                    "before silero vad trims silence",
+                ),
+                "code": llm.transform(
+                    "code", "def snake_case add_numbers a b colon return a plus b"
+                ),
             }
             for mode, val in outputs.items():
-                self.assertTrue(val and len(val) > 3, f"empty {mode} output from Ollama {model} (err={llm._load_error!r})")
+                err = llm._load_error
+                self.assertTrue(
+                    val and len(val) > 3,
+                    f"empty {mode} output from Ollama {model} (err={err!r})",
+                )
         finally:
             llm.unload()
 

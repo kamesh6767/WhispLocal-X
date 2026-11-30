@@ -35,8 +35,8 @@ if HAVE_AUDIO:
         is_mic_device,
         list_physical_input_devices,
         resample,
-        rms,
         resolve_input_device,
+        rms,
         scan_mics,
     )
 
@@ -267,8 +267,18 @@ class ScanMicsTests(unittest.TestCase):
 class DeviceResolutionAndRecoveryTests(unittest.TestCase):
     def test_exact_match_beats_earlier_substring_match(self):
         devices = [
-            {"name": "USB Mic Pro", "max_input_channels": 2, "default_samplerate": 48000, "hostapi": 0},
-            {"name": "USB Mic", "max_input_channels": 1, "default_samplerate": 48000, "hostapi": 0},
+            {
+                "name": "USB Mic Pro",
+                "max_input_channels": 2,
+                "default_samplerate": 48000,
+                "hostapi": 0,
+            },
+            {
+                "name": "USB Mic",
+                "max_input_channels": 1,
+                "default_samplerate": 48000,
+                "hostapi": 0,
+            },
         ]
         apis = [{"name": "Windows WASAPI"}]
         with mock.patch.object(sd, "query_devices", return_value=devices), \
@@ -277,9 +287,24 @@ class DeviceResolutionAndRecoveryTests(unittest.TestCase):
 
     def test_prefers_wasapi_over_mme_and_deduplicates_mme_truncation(self):
         devices = [
-            {"name": "Microsoft Sound Mapper - Input", "max_input_channels": 2, "default_samplerate": 44100, "hostapi": 0},
-            {"name": "Microphone Array (Realtek(R) Au", "max_input_channels": 2, "default_samplerate": 44100, "hostapi": 0},
-            {"name": "Microphone Array (Realtek(R) Audio)", "max_input_channels": 2, "default_samplerate": 48000, "hostapi": 1},
+            {
+                "name": "Microsoft Sound Mapper - Input",
+                "max_input_channels": 2,
+                "default_samplerate": 44100,
+                "hostapi": 0,
+            },
+            {
+                "name": "Microphone Array (Realtek(R) Au",
+                "max_input_channels": 2,
+                "default_samplerate": 44100,
+                "hostapi": 0,
+            },
+            {
+                "name": "Microphone Array (Realtek(R) Audio)",
+                "max_input_channels": 2,
+                "default_samplerate": 48000,
+                "hostapi": 1,
+            },
         ]
         apis = [{"name": "MME"}, {"name": "Windows WASAPI"}]
         with mock.patch.object(sd, "query_devices", return_value=devices), \

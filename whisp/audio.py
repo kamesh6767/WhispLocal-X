@@ -221,7 +221,7 @@ def scan_mics(seconds=1.5):
     # order within the same HostAPI rank.
     seen_names = []
     ordered = []
-    for rank, idx, name in sorted(candidates, key=lambda x: (x[0], x[1])):
+    for _rank, _idx, name in sorted(candidates, key=lambda x: (x[0], x[1])):
         if name in seen_names:
             continue
         if any(_is_mme_truncation(name, existing) for existing in seen_names):

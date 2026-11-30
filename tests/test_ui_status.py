@@ -14,11 +14,12 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "whisp"))
 
+import numpy  # noqa: E402, F401
+
 _STUBS = {name: mock.MagicMock() for name in (
     "keyboard", "pyperclip", "pystray", "PIL", "PIL.Image", "PIL.ImageDraw",
     "sounddevice", "websockets",
 )}
-import numpy  # noqa: E402, F401
 with mock.patch.dict(sys.modules, _STUBS):
     import app as app_mod  # noqa: E402
     import appcontext  # noqa: E402
@@ -93,8 +94,20 @@ class TelemetryAndStatsTests(unittest.TestCase):
 
     def test_history_stats_computes_latency_and_rtf(self):
         entries = [
-            {"ts": "2026-11-30 10:00:00", "text": "one two three", "task": "transcribe", "audio_s": 2.0, "processing_s": 0.2},
-            {"ts": "2026-11-30 10:01:00", "text": "four five six seven", "task": "transcribe", "audio_s": 4.0, "processing_s": 0.4},
+            {
+                "ts": "2026-11-30 10:00:00",
+                "text": "one two three",
+                "task": "transcribe",
+                "audio_s": 2.0,
+                "processing_s": 0.2,
+            },
+            {
+                "ts": "2026-11-30 10:01:00",
+                "text": "four five six seven",
+                "task": "transcribe",
+                "audio_s": 4.0,
+                "processing_s": 0.4,
+            },
         ]
         st = history.stats(entries)
         self.assertEqual(st["last_processing_s"], 0.4)
@@ -134,10 +147,14 @@ class TkinterUiWidgetTests(unittest.TestCase):
         try:
             with tempfile.TemporaryDirectory() as tmpdir:
                 hist_path = Path(tmpdir) / "history.jsonl"
-                hist_path.write_text(
-                    json.dumps({"ts": "2026-11-30 10:00:00", "text": "hello world", "task": "transcribe", "audio_s": 2.0, "processing_s": 0.15}) + "\n",
-                    encoding="utf-8",
-                )
+                hist_entry = {
+                    "ts": "2026-11-30 10:00:00",
+                    "text": "hello world",
+                    "task": "transcribe",
+                    "audio_s": 2.0,
+                    "processing_s": 0.15,
+                }
+                hist_path.write_text(json.dumps(hist_entry) + "\n", encoding="utf-8")
                 saved_cfg = {}
                 fake_app = TelemetryAndStatsTests()._make_app()
                 fake_app.overlay = mock.MagicMock()

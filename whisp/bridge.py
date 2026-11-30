@@ -15,7 +15,6 @@ import json
 import os
 import secrets
 import threading
-import time
 import uuid
 from concurrent.futures import Future
 from urllib.parse import urlparse

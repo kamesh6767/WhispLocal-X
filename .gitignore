@@ -1,18 +1,34 @@
+# Virtual environments
 venv/
+.venv/
+
+# Python caches & bytecode
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Local runtime state, logs & credentials
+config.json
+config.json.bad
 history.jsonl
 adaptive.json
 whisp.log
-config.json
-*.wav
+whisp.log.*
+.env
+.env.*
 .freebuff/
 recovery/
-whisp.log.*
-config.json.bad
 self-test.txt
+
+# Models, audio recordings & temp files
+models/
+*.wav
+*.mp3
+*.flac
+*.tmp
+
+# Build artifacts
 build/
 dist/
 build-venv/
-.pytest_cache/
-.ruff_cache/

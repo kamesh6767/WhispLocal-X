@@ -46,10 +46,47 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
         with:
           python-version: ${{ matrix.python-version }}
+          cache: "pip"
+          cache-dependency-path: requirements-dev.txt
       - name: Install test dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
-      - name: Run tests
-        run: python -m pytest
+      - name: Run full test suite
+        run: python -m pytest -q
+
+  test-core-ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: requirements-dev.txt
+      - name: Install lightweight core test dependencies
+        run: python -m pip install --disable-pip-version-check pytest==9.2.0 numpy==2.4.6 "websockets>=12.0"
+      - name: Run platform-independent unit tests
+        run: >
+          python -m pytest -q
+          tests/test_adaptive.py
+          tests/test_brain.py
+          tests/test_bridge.py
+          tests/test_cleanup.py
+          tests/test_configcheck.py
+          tests/test_configio.py
+          tests/test_editing.py
+          tests/test_hardware.py
+          tests/test_locallm.py
+          tests/test_logsetup.py
+          tests/test_obsidian.py
+          tests/test_ollama.py
+          tests/test_planner.py
+          tests/test_resources.py
+          tests/test_snippets.py
+          tests/test_styles.py
+          tests/test_transcriber.py
 
   package:
     runs-on: windows-latest
@@ -62,6 +99,10 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
         with:
           python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: |
+            requirements.txt
+            packaging/requirements-build.txt
       - name: Build with PyInstaller (includes the frozen self-test)
         shell: cmd
         run: packaging\build.bat

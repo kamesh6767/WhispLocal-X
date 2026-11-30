@@ -51,7 +51,8 @@ def test_select_backend_prefers_cuda_fp16_on_rtx4060():
 
 
 def test_select_backend_drops_to_int8_float16_when_vram_tight():
-    prof = _rtx4060_profile(vram_free_mb=1400)  # enough for int8_float16 (~1150), not fp16 (1900+256)
+    # Enough for int8_float16 (~1150 MiB), below FP16 requirement (1900+256 MiB).
+    prof = _rtx4060_profile(vram_free_mb=1400)
     dev, ctype, _ = select_backend(prof, "auto", "auto", "medium")
     assert (dev, ctype) == ("cuda", "int8_float16")
 

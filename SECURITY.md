@@ -12,7 +12,7 @@ Fixes land on `main`. There are no maintained release branches.
 ## Reporting a vulnerability
 
 Report privately through GitHub's
-[security advisory form](https://github.com/kamesh/WhispLocal/security/advisories/new)
+[security advisory form](https://github.com/kamesh6767/WhispLocal-X/security/advisories/new)
 rather than opening a public issue. Expect an acknowledgement within seven days.
 
 Include the affected module, the spoken phrase or config value that triggers

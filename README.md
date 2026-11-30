@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kamesh/WhispLocal/actions/workflows/ci.yml"><img src="https://github.com/kamesh/WhispLocal/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/kamesh6767/WhispLocal-X/actions/workflows/ci.yml"><img src="https://github.com/kamesh6767/WhispLocal-X/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license">
   <img src="https://img.shields.io/badge/python-3.11+-blue" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/platform-Windows%2011-lightgrey" alt="Windows 11">
@@ -111,8 +111,8 @@ Pick your language from the tray menu or Settings, or leave auto-detect on. For 
 ### From source
 
 ```cmd
-git clone https://github.com/kamesh/WhispLocal.git
-cd WhispLocal
+git clone https://github.com/kamesh6767/WhispLocal-X.git
+cd WhispLocal-X
 setup.bat
 install_shortcuts.bat
 ```
@@ -120,7 +120,7 @@ install_shortcuts.bat
 Run anytime from Command Prompt:
 
 ```cmd
-cd /d c:\Users\notso\WhispLocal
+cd WhispLocal-X
 venv\Scripts\python.exe whisp\app.py
 ```
 
@@ -142,8 +142,10 @@ Produces `dist\WhispLocal\WhispLocal.exe` and verifies runtime imports and Siler
 ## Development & Tests
 
 ```cmd
-set PYTHONPATH=C:\Users\notso\WhispLocal\venv\Lib\site-packages
-D:\ANACONDA\Scripts\pytest.exe -q
+venv\Scripts\activate
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m ruff check .
 python -m compileall -q whisp packaging tests warmup.py mic_test.py
 ```
 

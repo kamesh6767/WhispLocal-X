@@ -1,7 +1,12 @@
-# Test and lint tooling (CI installs this; the app itself needs requirements.txt).
-# numpy/sounddevice are here so the audio tests run instead of skipping; the
-# pins match requirements.txt.
+# Development, linting, and CI test dependencies.
+# Core audio/input/tray packages are included so every test module collects and
+# runs cleanly without needing the full ML inference stack.
 pytest==9.2.0
 ruff==0.17.3
 numpy==2.4.6
 sounddevice==0.5.5
+keyboard==0.13.5
+pyperclip==1.11.0
+pystray==0.19.5
+Pillow==12.3.0
+websockets>=12.0

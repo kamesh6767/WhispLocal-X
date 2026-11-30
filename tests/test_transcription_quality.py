@@ -4,7 +4,6 @@ filtering, and expanded GPU model choices.
 """
 from __future__ import annotations
 
-import os
 import sys
 import tempfile
 import threading
@@ -12,16 +11,18 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import numpy  # noqa: E402, F401
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "whisp"))
 
 _STUBS = {name: mock.MagicMock() for name in (
     "keyboard", "pyperclip", "pystray", "PIL", "PIL.Image", "PIL.ImageDraw",
     "sounddevice", "websockets",
 )}
-import numpy  # noqa: E402, F401
 with mock.patch.dict(sys.modules, _STUBS):
     import app as app_mod  # noqa: E402
     import appcontext  # noqa: E402
+    import tray  # noqa: E402
     from adaptive import Adaptive  # noqa: E402
     from locallm import LocalLLM  # noqa: E402
     from recovery import Ledger  # noqa: E402
@@ -31,7 +32,6 @@ import configcheck  # noqa: E402
 import settings  # noqa: E402
 import styles  # noqa: E402
 import transcriber  # noqa: E402
-import tray  # noqa: E402
 
 
 class CleanupPunctuationAndIndicTests(unittest.TestCase):
@@ -151,7 +151,9 @@ class AdaptiveRetryScriptProtectionTests(unittest.TestCase):
         a.recorder = mock.MagicMock()
         a.incognito = False
         a.lock = threading.Lock()
-        a._ctx_future = lambda timeout=0.4: appcontext.Context("notepad", "Notes", "Notepad", hwnd=1)
+        a._ctx_future = lambda timeout=0.4: appcontext.Context(
+            "notepad", "Notes", "Notepad", hwnd=1
+        )
         a._streamer = None
         a._take_id = 0
         a.state = app_mod.IDLE

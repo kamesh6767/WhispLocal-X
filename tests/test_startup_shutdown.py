@@ -23,11 +23,12 @@ _HAVE_FULL_RUNTIME = all(
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "whisp"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "packaging"))
 
+import numpy  # noqa: E402, F401
+
 _STUBS = {name: mock.MagicMock() for name in (
     "keyboard", "pyperclip", "pystray", "PIL", "PIL.Image", "PIL.ImageDraw",
     "sounddevice", "websockets",
 )}
-import numpy  # noqa: E402, F401
 with mock.patch.dict(sys.modules, _STUBS):
     import app as app_mod  # noqa: E402
     import configcheck  # noqa: E402
